@@ -30,10 +30,12 @@ async def lifespan(app: FastAPI):
     checkpointer.setup()
     init_graph(checkpointer)
     # Indexing runs in this process, so anything still "processing" at startup was interrupted.
-    conn.execute(
-        "UPDATE sources SET status = 'failed', error_message = 'Interrupted by a restart - delete and add again' "
-        "WHERE status = 'processing'"
-    )
+    # On a new install the table does not exist until the migrations have run.
+    if conn.execute("SELECT to_regclass('sources') AS t").fetchone()["t"]:
+        conn.execute(
+            "UPDATE sources SET status = 'failed', error_message = 'Interrupted by a restart - delete and add again' "
+            "WHERE status = 'processing'"
+        )
     app.state.checkpointer_conn = conn
 
     yield
