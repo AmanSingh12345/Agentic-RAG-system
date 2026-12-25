@@ -1,0 +1,10 @@
+{"question": "how do I refund a payment", "expected_source_path": "app/payments.py", "answerable": true}
+{"question": "how do I charge a credit card", "expected_source_path": "app/payments.py", "answerable": true}
+{"question": "create a JWT access token for a user", "expected_source_path": "app/auth.py", "answerable": true}
+{"question": "verify a user's password against a stored hash", "expected_source_path": "app/auth.py", "answerable": true}
+{"question": "what is this repo's refund policy", "expected_source_path": "docs/README.md", "answerable": true}
+{"question": "how do I install this project", "expected_source_path": "docs/README.md", "answerable": true}
+{"question": "what is the internal warranty policy code for the zorbtastic module in this codebase", "expected_source_path": null, "answerable": false}
+{"question": "what was the exact internal ticket number assigned to the original refund_payment bug fix", "expected_source_path": null, "answerable": false}
+{"question": "what is the favorite coffee order of this repo's original maintainer", "expected_source_path": null, "answerable": false}
+{"question": "how many lines of commented-out debug code exist in the private staging branch of this repo", "expected_source_path": null, "answerable": false}

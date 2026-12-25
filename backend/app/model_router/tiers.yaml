@@ -1,0 +1,19 @@
+# Model names live here, not in code. Small: grading, rewriting, judging.
+# Medium: standard answers. Large: questions judged complex.
+tiers:
+  small:
+    provider: ollama
+    model: qwen2.5:0.5b
+  medium:
+    provider: ollama
+    model: qwen2.5:1.5b
+  large:
+    provider: ollama
+    model: qwen2.5:3b
+
+# §9: "Fallback chain: primary, then secondary provider, then local model."
+# Only one provider is configured here, so the chain is one entry long -
+# the mechanism (gateway.py tries each in order until one succeeds) still
+# applies, it just has nowhere further to fall back to yet.
+fallback_chain:
+  - ollama

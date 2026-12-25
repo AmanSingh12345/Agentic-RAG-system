@@ -1,0 +1,49 @@
+# §21, Annex A.2: "AI policy | Rules held in guardrails/policy.yaml,
+# versioned | A written, approved AI policy [still needed from your
+# organisation]." This file is the technical half of that control - the
+# runtime rules this system actually enforces. It does not substitute for
+# an organisation's own written, approved AI policy (§21 is explicit that
+# ISO/IEC 42001 certifies an organisation, not software).
+version: 1
+
+read_only:
+  # §20: the agent has no write/delete tools against a connected source.
+  # This is enforced in code (no such tool exists), not just declared here -
+  # this entry documents that guarantee for audit purposes.
+  enforced_in: "rag_pipeline/connectors/github.py (fetch-only, no git push path)"
+
+human_in_the_loop_gates:
+  - name: source_approval
+    who: admin
+    enforced_in: "api/v1/sources.py: POST /sources/{id}/approve"
+  - name: web_search_approval
+    who: asking_user
+    enforced_in: "agent/nodes/web_search_gate.py"
+  - name: low_confidence_or_contradicted_review
+    who: reviewer
+    enforced_in: "agent/nodes/review_gate.py"
+  - name: source_deletion
+    who: admin
+    enforced_in: "api/v1/sources.py: DELETE /sources/{id}"
+
+input_guardrails:
+  pii_masking: "privacy/pii_masker.py (Presidio) - runs before the question reaches any model or web search call"
+  prompt_injection_check: "guardrails/input.py - regex-based, not exhaustive (see that module's docstring)"
+
+output_guardrails:
+  pii_masking: "privacy/pii_masker.py - runs on the generated answer before it's returned"
+  secret_redaction: "guardrails/secrets.py - runs on both ingested chunks and generated answers"
+  groundedness_threshold:
+    low_band_triggers_review: true
+    thresholds: "scoring/confidence.py: band_for() - §8.3"
+  citation_required: "prompts/kb_answer_v1.py instructs the model to cite [E1]-style; scoring/claims.py treats an uncited claim as unsupported"
+
+token_budgets:
+  enforced_in: "token_usage/budgets.py"
+  warn_at_fraction: 0.8
+  block_at_fraction: 1.0
+
+data_retention:
+  # Not yet implemented - listed here as a known gap, not a false claim.
+  review_items_retention: "not yet defined - currently retained indefinitely"
+  token_usage_retention: "not yet defined - currently retained indefinitely"

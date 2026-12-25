@@ -1,0 +1,17 @@
+# Minimal override on top of SearXNG's bundled defaults. The one thing this
+# project actually needs is the json format enabled, per
+# AGENTIC_RAG_DESIGN.md §15: "SearXNG must have the json format enabled."
+use_default_settings: true
+
+server:
+  # Placeholder only: the SEARXNG_SECRET value from .env replaces it at start-up.
+  secret_key: "replaced-by-SEARXNG_SECRET"
+  image_proxy: true
+
+search:
+  formats:
+    - html
+    - json
+
+general:
+  contact_url: false

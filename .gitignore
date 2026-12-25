@@ -1,0 +1,36 @@
+# Env
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.tsbuildinfo
+frontend/.env.local
+
+# Logs from local dev runs
+*.log
+
+# Data / volumes
+qdrant_storage/
+postgres_data/
+redis_data/
+searxng_data/
+ollama_data/
+uploads/
+quarantine/
+
+# IDE
+.vscode/
+.idea/
